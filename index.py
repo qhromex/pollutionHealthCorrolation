@@ -25,5 +25,9 @@ states = states[~states.STATEFP.isin(["72", "69", "60", "66", "78"])]
 ax = counties.plot(edgecolor=edge_color + "55", color="None", figsize=(20, 20))
 states.plot(ax=ax, edgecolor=edge_color, color="None", linewidth=1)
 
+# Center map
+counties = counties.to_crs("ESRI:102003")
+states = states.to_crs("ESRI:102003")
+
 plt.axis("off")
 plt.show()
